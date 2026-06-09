@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Boutique Violette – Sección Kids</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<!-- barra de navegacion -->
+<nav class="navbar navbar-expand-lg fixed-top" id="mainNav">
+  <div class="container-fluid px-4">
+    <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+      <img src="logo.jpg" alt="Logo Boutique Violette" id="storeLogo" width="42" height="42"/>
+      <span class="brand-name">Boutique Violette</span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarMain">
+      <ul class="navbar-nav mx-auto gap-1">
+        <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+        <li class="nav-item"><a class="nav-link" href="catalogo.html">Catálogo</a></li>
+        <li class="nav-item"><a class="nav-link" href="ofertas.html">Ofertas</a></li>
+        <li class="nav-item"><a class="nav-link active" href="kids.html">Sección Kids</a></li>
+        <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
+      </ul>
+        <div class="d-flex align-items-center gap-3">
+          <div class="nav-sep d-none d-lg-block"></div>
+          <button class="theme-toggle" id="themeToggle" title="Cambiar tema"><i class="bi bi-moon-stars-fill" id="themeIcon"></i></button>
+          <a href="form_compra.html"><button class="btn-comprar" onclick="openCart()"><i class="bi bi-bag"></i> Comprar<span class="cart-badge" id="cartBadge">0</span></button></a>
+          <button class="btn btn-register" data-bs-toggle="modal" data-bs-target="#registroModal"><i class="bi bi-person-plus me-1"></i>Registrarse</button>
+        </div>
+      </div>
+  </div>
+</nav>
+<!-- formulario de registro -->
+<div class="modal fade" id="registroModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content modal-custom">
+      <div class="modal-header border-0 pb-0">
+        <h5 class="modal-title playfair">Únete a Boutique Violette</h5>
+        <button type="button" class="btn-close btn-close-custom" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body pt-2">
+        <p class="modal-subtitle mb-4">Crea tu cuenta y accede a descuentos exclusivos</p>
+        <div class="mb-3"><label class="form-label-custom">Nombre completo</label><input type="text" class="form-control form-control-custom" placeholder="Ej: Ana García"/></div>
+        <div class="mb-3"><label class="form-label-custom">Correo electrónico</label><input type="email" class="form-control form-control-custom" placeholder="correo@ejemplo.com"/></div>
+        <div class="mb-3"><label class="form-label-custom">Contraseña</label><input type="password" class="form-control form-control-custom" placeholder="Mínimo 8 caracteres"/></div>
+        <div class="mb-3"><label class="form-label-custom">Confirmar contraseña</label><input type="password" class="form-control form-control-custom" placeholder="Repite tu contraseña"/></div>
+        <div class="mb-3">
+          <label class="form-label-custom">Ciudad</label>
+          <select class="form-control form-control-custom">
+            <option value="">Selecciona tu ciudad</option>
+            <option>La Paz</option><option>Cochabamba</option><option>Santa Cruz</option>
+            <option>Oruro</option><option>Potosí</option><option>Sucre</option>
+            <option>Trinidad</option><option>Cobija</option><option>Tarija</option>
+          </select>
+        </div>
+        <div class="form-check mb-4">
+          <input class="form-check-input check-custom" type="checkbox" id="terminos"/>
+          <label class="form-check-label check-label" for="terminos">Acepto los <a href="#" class="link-violet">términos y condiciones</a></label>
+        </div>
+        <button class="btn btn-register w-100 py-2" onclick="registrar()">Crear cuenta</button>
+        <p class="text-center mt-3 already-acc">¿Ya tienes cuenta? <a href="#" class="link-violet">Iniciar sesión</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- el hero de la pagina -->
+<div class="page-hero-small kids-hero">
+  <div class="container">
+    <span class="section-tag">Para los más pequeños</span>
+    <h1 class="playfair page-hero-title">Sección <em>Kids</em> 🧸</h1>
+  </div>
+</div>
+<section class="section-padded">
+  <div class="container">
+    <!-- seccion niños-->
+    <div class="gender-section-label kids-varones-label mb-4"><i class="bi bi-person me-2"></i>Niños</div>
+    <div class="row g-4 mb-5">
+      <div class="col-6 col-md-4 col-lg-3"><div class="product-card"><div class="card-img-wrap"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSqZb4lm2ZYl1vKsGMnWBn1m3D4AQ0oP6_bfw&s" alt="Polera Niño"/><span class="card-badge kids">Kids</span><div class="card-overlay"><i class="bi bi-cart-plus"></i></div></div><div class="card-info"><span class="card-cat">Poleras · Niño</span><h6 class="card-name">Polera Dino Explorer</h6><div class="card-footer-row"><span class="card-price">Bs. 75</span><div class="card-sizes">4 6 8 10</div></div></div></div></div>
+      <div class="col-6 col-md-4 col-lg-3"><div class="product-card"><div class="card-img-wrap"><img src="https://www.korner.es/uploads/media/images/9E2006_M8N_2.jpg" alt="Jean Niño"/><div class="card-overlay"><i class="bi bi-cart-plus"></i></div></div><div class="card-info"><span class="card-cat">Pantalones · Niño</span><h6 class="card-name">Jean Slim Kids</h6><div class="card-footer-row"><span class="card-price">Bs. 120</span><div class="card-sizes">4 6 8 10 12</div></div></div></div></div>
+      <div class="col-6 col-md-4 col-lg-3"><div class="product-card"><div class="card-img-wrap"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQM7oxg-SBZYw2MDg4CA0ZqVy2SwJO4fGmtwQ&s" alt="Chompa Niño"/><div class="card-overlay"><i class="bi bi-cart-plus"></i></div></div><div class="card-info"><span class="card-cat">Chompas · Niño</span><h6 class="card-name">Chompa Adventure</h6><div class="card-footer-row"><span class="card-price">Bs. 135</span><div class="card-sizes">4 6 8 10</div></div></div></div></div>
+      <div class="col-6 col-md-4 col-lg-3"><div class="product-card"><div class="card-img-wrap"><img src="https://i5.walmartimages.com/asr/aa119bd4-19d1-4432-bb05-b3f6d095a618.9e3761ebfa3922d4206ff1a419e55497.jpeg?odnHeight=612&odnWidth=612&odnBg=FFFFFF" alt="Abrigo Niño"/><span class="card-badge">Nuevo</span><div class="card-overlay"><i class="bi bi-cart-plus"></i></div></div><div class="card-info"><span class="card-cat">Abrigos · Niño</span><h6 class="card-name">Abrigo Polar Junior</h6><div class="card-footer-row"><span class="card-price">Bs. 210</span><div class="card-sizes">6 8 10 12</div></div></div></div></div>
+    </div>
+    <!-- seccion niñas -->
+    <div class="gender-section-label kids-ninas-label mb-4"><i class="bi bi-person me-2"></i>Niñas</div>
+    <div class="row g-4 mb-5">
+      <div class="col-6 col-md-4 col-lg-3"><div class="product-card"><div class="card-img-wrap"><img src="https://i.pinimg.com/564x/c5/31/52/c5315296cb4529fe0a39ff887a2f483b.jpg" alt="Vestido Niña"/><span class="card-badge kids">Kids</span><div class="card-overlay"><i class="bi bi-cart-plus"></i></div></div><div class="card-info"><span class="card-cat">Vestidos · Niña</span><h6 class="card-name">Vestido Arcoíris</h6><div class="card-footer-row"><span class="card-price">Bs. 110</span><div class="card-sizes">2 4 6 8</div></div></div></div></div>
+      <div class="col-6 col-md-4 col-lg-3"><div class="product-card"><div class="card-img-wrap"><img src="https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?w=400&q=80" alt="Polera Niña"/><div class="card-overlay"><i class="bi bi-cart-plus"></i></div></div><div class="card-info"><span class="card-cat">Poleras · Niña</span><h6 class="card-name">Polera Flores y Mariposas</h6><div class="card-footer-row"><span class="card-price">Bs. 80</span><div class="card-sizes">4 6 8 10</div></div></div></div></div>
+      <div class="col-6 col-md-4 col-lg-3"><div class="product-card"><div class="card-img-wrap"><img src="https://i.pinimg.com/736x/fc/af/7c/fcaf7ca240c23785ccc2d95fbb148642.jpg" alt="Blusa Niña"/><div class="card-overlay"><i class="bi bi-cart-plus"></i></div></div><div class="card-info"><span class="card-cat">Blusas · Niña</span><h6 class="card-name">Blusa Tul Princess</h6><div class="card-footer-row"><span class="card-price">Bs. 95</span><div class="card-sizes">4 6 8</div></div></div></div></div>
+      <div class="col-6 col-md-4 col-lg-3"><div class="product-card"><div class="card-img-wrap"><img src="https://i.pinimg.com/736x/2e/a5/27/2ea527775f4f23c3f7ec87ef7d8f1162.jpg" alt="Chompa Niña"/><span class="card-badge">Nuevo</span><div class="card-overlay"><i class="bi bi-cart-plus"></i></div></div><div class="card-info"><span class="card-cat">Chompas · Niña</span><h6 class="card-name">Chompa Glitter Star</h6><div class="card-footer-row"><span class="card-price">Bs. 145</span><div class="card-sizes">4 6 8 10</div></div></div></div></div>
+    </div>
+    <!-- seccion de bebes -->
+    <div class="gender-section-label bebes-label mb-4"><i class="bi bi-balloon-heart me-2"></i>Bebés (0–24 meses)</div>
+    <div class="row g-4">
+      <div class="col-6 col-md-4 col-lg-3"><div class="product-card"><div class="card-img-wrap"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR4VEucYxB4C-fd4axSD5zTw8BWFpux_rTORQ&s" alt="Body Bebé"/><span class="card-badge kids">Baby</span><div class="card-overlay"><i class="bi bi-cart-plus"></i></div></div><div class="card-info"><span class="card-cat">Body · Bebé</span><h6 class="card-name">Body Algodón Suave</h6><div class="card-footer-row"><span class="card-price">Bs. 65</span><div class="card-sizes">0-3 3-6 6-12</div></div></div></div></div>
+      <div class="col-6 col-md-4 col-lg-3"><div class="product-card"><div class="card-img-wrap"><img src="https://i.pinimg.com/236x/72/f9/d0/72f9d01cb7d5f7b9643e56beecd75086.jpg" alt="Mameluco"/><div class="card-overlay"><i class="bi bi-cart-plus"></i></div></div><div class="card-info"><span class="card-cat">Mameluco · Bebé</span><h6 class="card-name">Mameluco Osito Polar</h6><div class="card-footer-row"><span class="card-price">Bs. 90</span><div class="card-sizes">0-3 3-6 6-12 12-18</div></div></div></div></div>
+      <div class="col-6 col-md-4 col-lg-3"><div class="product-card"><div class="card-img-wrap"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQddqULgwEqtm_k-spA_kgjcOPB_rrlD705ZA&s" alt="Set Bebé"/><span class="card-badge">Nuevo</span><div class="card-overlay"><i class="bi bi-cart-plus"></i></div></div><div class="card-info"><span class="card-cat">Sets · Bebé</span><h6 class="card-name">Set Recién Nacido 3 pz</h6><div class="card-footer-row"><span class="card-price">Bs. 155</span><div class="card-sizes">RN 0-3</div></div></div></div></div>
+      <div class="col-6 col-md-4 col-lg-3"><div class="product-card"><div class="card-img-wrap"><img src="https://i.pinimg.com/736x/61/2e/79/612e79d1c1780cab0e9705f8d793105f.jpg" alt="Chompa Bebé"/><div class="card-overlay"><i class="bi bi-cart-plus"></i></div></div><div class="card-info"><span class="card-cat">Chompas · Bebé</span><h6 class="card-name">Chompa Tejida Artesanal</h6><div class="card-footer-row"><span class="card-price">Bs. 115</span><div class="card-sizes">6-12 12-18 18-24</div></div></div></div></div>
+    </div>
+  </div>
+</section>
+<!-- footer de la pagina -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="row g-4 align-items-start">
+      <div class="col-md-4">
+        <h5 class="playfair footer-brand">Boutique Violette</h5>
+        <p class="footer-text">Moda con identidad boliviana. Calidad, estilo y autenticidad en cada prenda.</p>
+        <div class="social-links mt-3">
+          <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+          <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+          <a href="#" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
+          <a href="#" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="col-6 col-md-2">
+        <h6 class="footer-heading">Tienda</h6>
+        <ul class="footer-links">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="catalogo.html">Catálogo</a></li>
+          <li><a href="ofertas.html">Ofertas</a></li>
+          <li><a href="kids.html">Kids</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-md-3">
+        <h6 class="footer-heading">Ayuda</h6>
+        <ul class="footer-links">
+          <li><a href="#">Guía de tallas</a></li>
+          <li><a href="#">Política de devoluciones</a></li>
+          <li><a href="#">Envíos a Bolivia</a></li>
+          <li><a href="#">Preguntas frecuentes</a></li>
+        </ul>
+      </div>
+      <div class="col-md-3">
+        <h6 class="footer-heading">Contacto rápido</h6>
+        <p class="footer-text"><i class="bi bi-whatsapp me-2 text-violet"></i>+591 73745090</p>
+        <p class="footer-text"><i class="bi bi-envelope me-2 text-violet"></i>boutiqueviolette@gmail.com</p>
+        <p class="footer-text"><i class="bi bi-geo-alt me-2 text-violet"></i>La Paz, Bolivia</p>
+        <p class="footer-text"><i class="bi bi-clock me-2 text-violet"></i>Lun–Sáb 9:00–20:00</p>
+      </div>
+    </div>
+    <hr class="footer-divider"/>
+    <div class="footer-bottom">
+      <p class="footer-copy">©2026 Boutique Violette – Todos los derechos reservados</p>
+      <div class="footer-bottom-links">
+        <a href="#">Privacidad</a><a href="#">Términos</a><a href="#">Cookies</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

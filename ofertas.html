@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Boutique Violette – Ofertas</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<!-- barra de navegacion-->
+<nav class="navbar navbar-expand-lg fixed-top" id="mainNav">
+  <div class="container-fluid px-4">
+    <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+      <img src="logo.jpg" alt="Logo Boutique Violette" id="storeLogo" width="42" height="42"/>
+      <span class="brand-name">Boutique Violette</span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarMain">
+      <ul class="navbar-nav mx-auto gap-1">
+        <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+        <li class="nav-item"><a class="nav-link" href="catalogo.html">Catálogo</a></li>
+        <li class="nav-item"><a class="nav-link active" href="ofertas.html">Ofertas</a></li>
+        <li class="nav-item"><a class="nav-link" href="kids.html">Sección Kids</a></li>
+        <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
+      </ul>
+        <div class="d-flex align-items-center gap-3">
+          <div class="nav-sep d-none d-lg-block"></div>
+          <button class="theme-toggle" id="themeToggle" title="Cambiar tema"><i class="bi bi-moon-stars-fill" id="themeIcon"></i></button>
+          <a href="form_compra.html"><button class="btn-comprar" onclick="openCart()"><i class="bi bi-bag"></i> Comprar<span class="cart-badge" id="cartBadge">0</span></button></a>
+          <button class="btn btn-register" data-bs-toggle="modal" data-bs-target="#registroModal"><i class="bi bi-person-plus me-1"></i>Registrarse</button>
+        </div>
+      </div>
+  </div>
+</nav>
+<!-- formulario de registro -->
+<div class="modal fade" id="registroModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content modal-custom">
+      <div class="modal-header border-0 pb-0">
+        <h5 class="modal-title playfair">Únete a Boutique Violette</h5>
+        <button type="button" class="btn-close btn-close-custom" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body pt-2">
+        <p class="modal-subtitle mb-4">Crea tu cuenta y accede a descuentos exclusivos</p>
+        <div class="mb-3"><label class="form-label-custom">Nombre completo</label><input type="text" class="form-control form-control-custom" placeholder="Ej: Ana García"/></div>
+        <div class="mb-3"><label class="form-label-custom">Correo electrónico</label><input type="email" class="form-control form-control-custom" placeholder="correo@ejemplo.com"/></div>
+        <div class="mb-3"><label class="form-label-custom">Contraseña</label><input type="password" class="form-control form-control-custom" placeholder="Mínimo 8 caracteres"/></div>
+        <div class="mb-3"><label class="form-label-custom">Confirmar contraseña</label><input type="password" class="form-control form-control-custom" placeholder="Repite tu contraseña"/></div>
+        <div class="mb-3">
+          <label class="form-label-custom">Ciudad</label>
+          <select class="form-control form-control-custom">
+            <option value="">Selecciona tu ciudad</option>
+            <option>La Paz</option><option>Cochabamba</option><option>Santa Cruz</option>
+            <option>Oruro</option><option>Potosí</option><option>Sucre</option>
+            <option>Trinidad</option><option>Cobija</option><option>Tarija</option>
+          </select>
+        </div>
+        <div class="form-check mb-4">
+          <input class="form-check-input check-custom" type="checkbox" id="terminos"/>
+          <label class="form-check-label check-label" for="terminos">Acepto los <a href="#" class="link-violet">términos y condiciones</a></label>
+        </div>
+        <button class="btn btn-register w-100 py-2" onclick="registrar()">Crear cuenta</button>
+        <p class="text-center mt-3 already-acc">¿Ya tienes cuenta? <a href="#" class="link-violet">Iniciar sesión</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- hero de la pagina -->
+<div class="page-hero-small ofertas-hero">
+  <div class="container">
+    <span class="section-tag">Descuentos especiales</span>
+    <h1 class="playfair page-hero-title">Ofertas <em>irresistibles</em></h1>
+  </div>
+</div>
+<section class="section-padded">
+  <div class="container">
+    <!-- cronometri de ofertas -->
+    <div class="countdown-banner mb-5">
+      <div class="row align-items-center">
+        <div class="col-md-6">
+          <span class="section-tag">Oferta Flash</span>
+          <h3 class="playfair mt-1">¡Hasta 50% OFF esta semana!</h3>
+          <p>Aprovecha antes que se agoten las tallas</p>
+        </div>
+        <div class="col-md-6 text-md-end">
+          <div class="countdown-display">
+            <div class="cd-block"><span id="cd-h">48</span><small>Horas</small></div>
+            <div class="cd-sep">:</div>
+            <div class="cd-block"><span id="cd-m">00</span><small>Min</small></div>
+            <div class="cd-sep">:</div>
+            <div class="cd-block"><span id="cd-s">00</span><small>Seg</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- prendas que estan en oferta -->
+    <div class="cat-section-label mb-4"><i class="bi bi-tag-fill me-2 text-violet"></i>Prendas en Oferta</div>
+    <div class="row g-4 mb-5">
+      <div class="col-6 col-md-4 col-lg-3"><div class="product-card offer-card"><div class="card-img-wrap"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSkaHkJnVr9osZUQKUwhV-0iaCjEE9myQcCTA&s" alt="Chompa"/><span class="card-badge offer">-40%</span><div class="card-overlay"><i class="bi bi-cart-plus"></i></div></div><div class="card-info"><span class="card-cat">Chompas · Mujer</span><h6 class="card-name">Chompa Andina Premium</h6><div class="card-footer-row"><div><span class="price-old">Bs. 310</span><span class="card-price">Bs. 185</span></div><div class="card-sizes">S M L</div></div></div></div></div>
+      <div class="col-6 col-md-4 col-lg-3"><div class="product-card offer-card"><div class="card-img-wrap"><img src="https://i.pinimg.com/736x/d7/1f/cc/d71fcccae6b3c0aaef30987765cc6715.jpg" alt="Abrigo"/><span class="card-badge offer">-35%</span><div class="card-overlay"><i class="bi bi-cart-plus"></i></div></div><div class="card-info"><span class="card-cat">Abrigos · Mujer</span><h6 class="card-name">Abrigo Camel Premium</h6><div class="card-footer-row"><div><span class="price-old">Bs. 738</span><span class="card-price">Bs. 480</span></div><div class="card-sizes">S M L</div></div></div></div></div>
+      <div class="col-6 col-md-4 col-lg-3"><div class="product-card offer-card"><div class="card-img-wrap"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ5MyB1GpfOSkoTWxbHzLYargjRvzM2rPV49g&s" alt="Chompa Varón"/><span class="card-badge offer">-30%</span><div class="card-overlay"><i class="bi bi-cart-plus"></i></div></div><div class="card-info"><span class="card-cat">Chompas · Varón</span><h6 class="card-name">Chompa College Vintage</h6><div class="card-footer-row"><div><span class="price-old">Bs. 236</span><span class="card-price">Bs. 165</span></div><div class="card-sizes">S M L XL</div></div></div></div></div>
+      <div class="col-6 col-md-4 col-lg-3"><div class="product-card offer-card"><div class="card-img-wrap"><img src="https://i.pinimg.com/236x/6b/97/57/6b9757f6e82cf36a5e9985fcd0e04e48.jpg" alt="Blusa"/><span class="card-badge offer">-50%</span><div class="card-overlay"><i class="bi bi-cart-plus"></i></div></div><div class="card-info"><span class="card-cat">Blusas · Mujer</span><h6 class="card-name">Blusa Drapeada Floral</h6><div class="card-footer-row"><div><span class="price-old">Bs. 280</span><span class="card-price">Bs. 140</span></div><div class="card-sizes">XS S M</div></div></div></div></div>
+    </div>
+    <!-- seccion de combos -->
+    <div class="cat-section-label mb-4"><i class="bi bi-box-seam me-2 text-violet"></i>Combos Especiales</div>
+    <div class="row g-4">
+      <div class="col-md-6"><div class="combo-card"><div class="combo-imgs"><img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=200&q=80" alt="Polera"/><span class="combo-plus">+</span><img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=200&q=80" alt="Jean"/></div><div class="combo-info"><span class="combo-tag">Combo</span><h5 class="playfair">Look Casual Varón</h5><p>Polera Slim Fit + Jean Recto Classic</p><div class="combo-price-row"><span class="price-old">Bs. 335</span><span class="combo-price">Bs. 260</span><span class="combo-save">Ahorras Bs. 75</span></div><button class="btn btn-register mt-3 w-100">Agregar combo</button></div></div></div>
+      <div class="col-md-6"><div class="combo-card"><div class="combo-imgs"><img src="https://images.unsplash.com/photo-1485968579580-b6d095142e6e?w=200&q=80" alt="Blusa"/><span class="combo-plus">+</span><img src="https://images.unsplash.com/photo-1598554747436-c9293d6a588f?w=200&q=80" alt="Pantalón"/></div><div class="combo-info"><span class="combo-tag">Combo</span><h5 class="playfair">Look Office Mujer</h5><p>Blusa Satén + Pantalón Palazzo</p><div class="combo-price-row"><span class="price-old">Bs. 345</span><span class="combo-price">Bs. 265</span><span class="combo-save">Ahorras Bs. 80</span></div><button class="btn btn-register mt-3 w-100">Agregar combo</button></div></div></div>
+      <div class="col-md-6"><div class="combo-card"><div class="combo-imgs"><img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=200&q=80" alt="Chompa"/><span class="combo-plus">+</span><img src="https://images.unsplash.com/photo-1560243563-062bfc001d68?w=200&q=80" alt="Jogger"/></div><div class="combo-info"><span class="combo-tag">Combo</span><h5 class="playfair">Look Cozy Invierno</h5><p>Chompa Andina + Jogger Cargo</p><div class="combo-price-row"><span class="price-old">Bs. 360</span><span class="combo-price">Bs. 275</span><span class="combo-save">Ahorras Bs. 85</span></div><button class="btn btn-register mt-3 w-100">Agregar combo</button></div></div></div>
+      <div class="col-md-6"><div class="combo-card"><div class="combo-imgs"><img src="https://images.unsplash.com/photo-1614676471928-2ed0ad1061a4?w=200&q=80" alt="Chompa Crop"/><span class="combo-plus">+</span><img src="https://images.unsplash.com/photo-1564257631407-4deb1f99d992?w=200&q=80" alt="Jean Mom"/></div><div class="combo-info"><span class="combo-tag">Combo</span><h5 class="playfair">Look Street Mujer</h5><p>Chompa Crop Boho + Jean Mom Fit</p><div class="combo-price-row"><span class="price-old">Bs. 395</span><span class="combo-price">Bs. 300</span><span class="combo-save">Ahorras Bs. 95</span></div><button class="btn btn-register mt-3 w-100">Agregar combo</button></div></div></div>
+    </div>
+  </div>
+</section>
+<!--footer de la pagina -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="row g-4 align-items-start">
+      <div class="col-md-4">
+        <h5 class="playfair footer-brand">Boutique Violette</h5>
+        <p class="footer-text">Moda con identidad boliviana. Calidad, estilo y autenticidad en cada prenda.</p>
+        <div class="social-links mt-3">
+          <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+          <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+          <a href="#" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
+          <a href="#" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="col-6 col-md-2">
+        <h6 class="footer-heading">Tienda</h6>
+        <ul class="footer-links">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="catalogo.html">Catálogo</a></li>
+          <li><a href="ofertas.html">Ofertas</a></li>
+          <li><a href="kids.html">Kids</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-md-3">
+        <h6 class="footer-heading">Ayuda</h6>
+        <ul class="footer-links">
+          <li><a href="#">Guía de tallas</a></li>
+          <li><a href="#">Política de devoluciones</a></li>
+          <li><a href="#">Envíos a Bolivia</a></li>
+          <li><a href="#">Preguntas frecuentes</a></li>
+        </ul>
+      </div>
+      <div class="col-md-3">
+        <h6 class="footer-heading">Contacto rápido</h6>
+        <p class="footer-text"><i class="bi bi-whatsapp me-2 text-violet"></i>+591 73745090</p>
+        <p class="footer-text"><i class="bi bi-envelope me-2 text-violet"></i>boutiqueviolette@gmail.com</p>
+        <p class="footer-text"><i class="bi bi-geo-alt me-2 text-violet"></i>La Paz, Bolivia</p>
+        <p class="footer-text"><i class="bi bi-clock me-2 text-violet"></i>Lun–Sáb 9:00–20:00</p>
+      </div>
+    </div>
+    <hr class="footer-divider"/>
+    <div class="footer-bottom">
+      <p class="footer-copy">©2026 Boutique Violette – Todos los derechos reservados</p>
+      <div class="footer-bottom-links">
+        <a href="#">Privacidad</a><a href="#">Términos</a><a href="#">Cookies</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

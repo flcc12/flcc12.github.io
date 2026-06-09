@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Boutique Violette – Contacto</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<!--barra de navegacion -->
+<nav class="navbar navbar-expand-lg fixed-top" id="mainNav">
+  <div class="container-fluid px-4">
+    <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+      <img src="logo.jpg" alt="Logo Boutique Violette" id="storeLogo" width="42" height="42"/>
+      <span class="brand-name">Boutique Violette</span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarMain">
+      <ul class="navbar-nav mx-auto gap-1">
+        <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+        <li class="nav-item"><a class="nav-link" href="catalogo.html">Catálogo</a></li>
+        <li class="nav-item"><a class="nav-link" href="ofertas.html">Ofertas</a></li>
+        <li class="nav-item"><a class="nav-link" href="kids.html">Sección Kids</a></li>
+        <li class="nav-item"><a class="nav-link active" href="contacto.html">Contacto</a></li>
+      </ul>
+        <div class="d-flex align-items-center gap-3">
+          <div class="nav-sep d-none d-lg-block"></div>
+          <button class="theme-toggle" id="themeToggle" title="Cambiar tema"><i class="bi bi-moon-stars-fill" id="themeIcon"></i></button>
+          <a href="form_compra.html"><button class="btn-comprar" onclick="openCart()"><i class="bi bi-bag"></i> Comprar<span class="cart-badge" id="cartBadge">0</span></button></a>
+          <button class="btn btn-register" data-bs-toggle="modal" data-bs-target="#registroModal"><i class="bi bi-person-plus me-1"></i>Registrarse</button>
+        </div>
+      </div>
+  </div>
+</nav>
+<!-- formulario de registro -->
+<div class="modal fade" id="registroModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content modal-custom">
+      <div class="modal-header border-0 pb-0">
+        <h5 class="modal-title playfair">Únete a Boutique Violette</h5>
+        <button type="button" class="btn-close btn-close-custom" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body pt-2">
+        <p class="modal-subtitle mb-4">Crea tu cuenta y accede a descuentos exclusivos</p>
+        <div class="mb-3"><label class="form-label-custom">Nombre completo</label><input type="text" class="form-control form-control-custom" placeholder="Ej: Ana García"/></div>
+        <div class="mb-3"><label class="form-label-custom">Correo electrónico</label><input type="email" class="form-control form-control-custom" placeholder="correo@ejemplo.com"/></div>
+        <div class="mb-3"><label class="form-label-custom">Contraseña</label><input type="password" class="form-control form-control-custom" placeholder="Mínimo 8 caracteres"/></div>
+        <div class="mb-3"><label class="form-label-custom">Confirmar contraseña</label><input type="password" class="form-control form-control-custom" placeholder="Repite tu contraseña"/></div>
+        <div class="mb-3">
+          <label class="form-label-custom">Ciudad</label>
+          <select class="form-control form-control-custom">
+            <option value="">Selecciona tu ciudad</option>
+            <option>La Paz</option><option>Cochabamba</option><option>Santa Cruz</option>
+            <option>Oruro</option><option>Potosí</option><option>Sucre</option>
+            <option>Trinidad</option><option>Cobija</option><option>Tarija</option>
+          </select>
+        </div>
+        <div class="form-check mb-4">
+          <input class="form-check-input check-custom" type="checkbox" id="terminos"/>
+          <label class="form-check-label check-label" for="terminos">Acepto los <a href="#" class="link-violet">términos y condiciones</a></label>
+        </div>
+        <button class="btn btn-register w-100 py-2" onclick="registrar()">Crear cuenta</button>
+        <p class="text-center mt-3 already-acc">¿Ya tienes cuenta? <a href="#" class="link-violet">Iniciar sesión</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- informacion -->
+<div class="page-hero-small contacto-hero">
+  <div class="container">
+    <span class="section-tag">Estamos aquí</span>
+    <h1 class="playfair page-hero-title">Contacto</h1>
+  </div>
+</div>
+
+<section class="section-padded">
+  <div class="container">
+    <div class="row g-5">
+
+      <!-- informacion de la tienda -->
+      <div class="col-lg-5">
+        <h3 class="playfair mb-4">¿Preguntas sobre <em>nuestras prendas?</em></h3>
+        <p class="mb-4" style="color:var(--text-muted)">En Boutique Violette estamos disponibles para resolver todas tus dudas sobre tallas, materiales, envíos y pagos. Comunícate con nosotros por el canal que prefieras.</p>
+        <div class="contact-info-card mb-3">
+          <div class="contact-icon"><i class="bi bi-whatsapp"></i></div>
+          <div><strong>WhatsApp</strong><p>+591 73745090<br/><small>Lun–Sáb 9:00–20:00</small></p></div>
+        </div>
+        <div class="contact-info-card mb-3">
+          <div class="contact-icon"><i class="bi bi-instagram"></i></div>
+          <div><strong>Instagram</strong><p>boutiqueviolette@gmail.com<br/><small>DM abiertos todo el día</small></p></div>
+        </div>
+        <div class="contact-info-card mb-3">
+          <div class="contact-icon"><i class="bi bi-facebook"></i></div>
+          <div><strong>Facebook</strong><p>Boutique Violette Moda Bolivia<br/><small>Respondemos en &lt;2 horas</small></p></div>
+        </div>
+        <div class="contact-info-card mb-3">
+          <div class="contact-icon"><i class="bi bi-envelope"></i></div>
+          <div><strong>Correo electrónico</strong><p>boutiqueviolette@gmail.com<br/><small>Respuesta en 24 horas</small></p></div>
+        </div>
+        <div class="contact-info-card">
+          <div class="contact-icon"><i class="bi bi-geo-alt"></i></div>
+          <div><strong>Tienda virtual</strong><p>La Paz - Bolivia<br/><small>Lun–Sáb 9:00–19:00</small></p></div>
+        </div>
+      </div>
+
+      <!-- formuario de contacto -->
+      <div class="col-lg-7">
+        <div class="contact-form-card">
+          <h4 class="playfair mb-4">Envíanos un mensaje</h4>
+          <div class="row g-3">
+            <div class="col-md-6"><label class="form-label-custom">Nombre</label><input type="text" class="form-control form-control-custom" placeholder="Tu nombre"/></div>
+            <div class="col-md-6"><label class="form-label-custom">Correo</label><input type="email" class="form-control form-control-custom" placeholder="correo@ejemplo.com"/></div>
+            <div class="col-12"><label class="form-label-custom">Teléfono / WhatsApp</label><input type="tel" class="form-control form-control-custom" placeholder="+591 70000000"/></div>
+            <div class="col-12">
+              <label class="form-label-custom">Asunto</label>
+              <select class="form-control form-control-custom">
+                <option value="">Selecciona un tema</option>
+                <option>Consulta sobre producto</option>
+                <option>Tallas y medidas</option>
+                <option>Estado de mi pedido</option>
+                <option>Devolución o cambio</option>
+                <option>Envíos y tiempos</option>
+                <option>Otro</option>
+              </select>
+            </div>
+            <div class="col-12"><label class="form-label-custom">Mensaje</label><textarea class="form-control form-control-custom" rows="5" placeholder="Cuéntanos en qué podemos ayudarte..."></textarea></div>
+            <div class="col-12"><button class="btn btn-register w-100 py-3" onclick="enviarMensaje()"><i class="bi bi-send me-2"></i>Enviar mensaje</button></div>
+          </div>
+        </div>
+
+        <!-- preguntas de los productos -->
+        <div class="mt-5">
+          <h5 class="playfair mb-4">Preguntas frecuentes</h5>
+          <div class="accordion accordion-custom" id="faqAccordion">
+            <div class="accordion-item accordion-item-custom">
+              <h2 class="accordion-header"><button class="accordion-button accordion-button-custom collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">¿Hacen envíos a todo Bolivia?</button></h2>
+              <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body accordion-body-custom">Sí, realizamos envíos a las 9 ciudades principales de Bolivia a través de empresas de transporte de confianza. El tiempo de entrega es de 2–5 días hábiles.</div></div>
+            </div>
+            <div class="accordion-item accordion-item-custom">
+              <h2 class="accordion-header"><button class="accordion-button accordion-button-custom collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">¿Puedo cambiar una prenda si no me queda la talla?</button></h2>
+              <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body accordion-body-custom">¡Claro que sí! Aceptamos cambios dentro de los 7 días desde la recepción del pedido. La prenda debe estar en perfectas condiciones, sin usar y con etiquetas.</div></div>
+            </div>
+            <div class="accordion-item accordion-item-custom">
+              <h2 class="accordion-header"><button class="accordion-button accordion-button-custom collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">¿Cuáles son los métodos de pago?</button></h2>
+              <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body accordion-body-custom">Aceptamos transferencias bancarias (Banco Unión, BNB, Banco Mercantil), QR de pago, efectivo en tienda y pagos por Tigo Money.</div></div>
+            </div>
+            <div class="accordion-item accordion-item-custom">
+              <h2 class="accordion-header"><button class="accordion-button accordion-button-custom collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">¿Tienen guía de tallas?</button></h2>
+              <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body accordion-body-custom">Sí, en cada producto encontrarás un enlace a nuestra guía de tallas detallada con medidas en centímetros. También puedes consultarnos por WhatsApp para orientación personalizada.</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- footer de la pagina -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="row g-4 align-items-start">
+      <div class="col-md-4">
+        <h5 class="playfair footer-brand">Boutique Violette</h5>
+        <p class="footer-text">Moda con identidad boliviana. Calidad, estilo y autenticidad en cada prenda.</p>
+        <div class="social-links mt-3">
+          <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+          <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+          <a href="#" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
+          <a href="#" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="col-6 col-md-2">
+        <h6 class="footer-heading">Tienda</h6>
+        <ul class="footer-links">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="catalogo.html">Catálogo</a></li>
+          <li><a href="ofertas.html">Ofertas</a></li>
+          <li><a href="kids.html">Kids</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-md-3">
+        <h6 class="footer-heading">Ayuda</h6>
+        <ul class="footer-links">
+          <li><a href="#">Guía de tallas</a></li>
+          <li><a href="#">Política de devoluciones</a></li>
+          <li><a href="#">Envíos a Bolivia</a></li>
+          <li><a href="#">Preguntas frecuentes</a></li>
+        </ul>
+      </div>
+      <div class="col-md-3">
+        <h6 class="footer-heading">Contacto rápido</h6>
+        <p class="footer-text"><i class="bi bi-whatsapp me-2 text-violet"></i>+591 73745090</p>
+        <p class="footer-text"><i class="bi bi-envelope me-2 text-violet"></i>boutiqueviolette@gmail.com</p>
+        <p class="footer-text"><i class="bi bi-geo-alt me-2 text-violet"></i>La Paz, Bolivia</p>
+        <p class="footer-text"><i class="bi bi-clock me-2 text-violet"></i>Lun–Sáb 9:00–20:00</p>
+      </div>
+    </div>
+    <hr class="footer-divider"/>
+    <div class="footer-bottom">
+      <p class="footer-copy">©2026 Boutique Violette  – Todos los derechos reservados</p>
+      <div class="footer-bottom-links">
+        <a href="#">Privacidad</a><a href="#">Términos</a><a href="#">Cookies</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

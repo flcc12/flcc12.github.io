@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Boutique Violette — Tienda de Ropa</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="formulario.css" />
+</head>
+<body>
+  <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema">
+    <span class="theme-icon" id="themeIcon">☀️</span>
+  </button>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-orb orb-3"></div>
+  <div class="container py-5">
+    <header class="store-header text-center mb-5">
+      <div class="brand-tag">NUEVA COLECCIÓN 2026</div>
+      <h1 class="brand-name">Boutique Violette</h1>
+      <p class="brand-sub">Moda que define tu presencia</p>
+    </header>
+    <div class="form-shell mx-auto">
+      <div class="step-bar mb-4">
+        <div class="step active" data-step="1"><span>01</span> Producto</div>
+        <div class="step-line"></div>
+        <div class="step" data-step="2"><span>02</span> Envío</div>
+        <div class="step-line"></div>
+        <div class="step" data-step="3"><span>03</span> Pago</div>
+      </div>
+      <form id="purchaseForm" novalidate>
+        <!-- seccion 1 elecion de prenda -->
+        <section class="form-section active" id="section1">
+          <h2 class="section-title">Selecciona tu artículo</h2>
+          <div class="mb-4">
+            <label class="field-label">Categoría *</label>
+            <div class="category-grid" id="categoryGrid">
+              <div class="cat-card" data-value="camisetas"><div class="cat-icon">👕</div><div class="cat-name">Camisetas</div></div>
+              <div class="cat-card" data-value="pantalones"><div class="cat-icon">👖</div><div class="cat-name">Pantalones</div></div>
+              <div class="cat-card" data-value="vestidos"><div class="cat-icon">👗</div><div class="cat-name">Vestidos</div></div>
+              <div class="cat-card" data-value="chaquetas"><div class="cat-icon">🧥</div><div class="cat-name">Chaquetas</div></div>
+              <div class="cat-card" data-value="calzado"><div class="cat-icon">👟</div><div class="cat-name">Calzado</div></div>
+              <div class="cat-card" data-value="accesorios"><div class="cat-icon">🎒</div><div class="cat-name">Accesorios</div></div>
+            </div>
+            <input type="hidden" id="categoria" name="categoria" />
+            <div class="invalid-feedback" id="categoriaError">Selecciona una categoría.</div>
+          </div>
+          <div class="row g-3">
+            <div class="col-md-8">
+              <label class="field-label" for="producto">Nombre del producto *</label>
+              <input type="text" class="form-ctrl" id="producto" placeholder="Ej. Chaqueta Oversize Negra" />
+              <div class="invalid-feedback" id="productoError">El nombre es obligatorio.</div>
+            </div>
+            <div class="col-md-4">
+              <label class="field-label" for="cantidad">Cantidad *</label>
+              <div class="qty-control">
+                <button type="button" class="qty-btn" id="qtyMinus">−</button>
+                <input type="number" class="form-ctrl qty-input" id="cantidad" value="1" min="1" max="99" />
+                <button type="button" class="qty-btn" id="qtyPlus">+</button>
+              </div>
+              <div class="invalid-feedback" id="cantidadError">Cantidad inválida.</div>
+            </div>
+            <div class="col-md-6">
+              <label class="field-label">Talla *</label>
+              <div class="size-group" id="sizeGroup">
+                <button type="button" class="size-btn" data-size="XS">XS</button>
+                <button type="button" class="size-btn" data-size="S">S</button>
+                <button type="button" class="size-btn" data-size="M">M</button>
+                <button type="button" class="size-btn" data-size="L">L</button>
+                <button type="button" class="size-btn" data-size="XL">XL</button>
+                <button type="button" class="size-btn" data-size="XXL">XXL</button>
+              </div>
+              <input type="hidden" id="talla" name="talla" />
+              <div class="invalid-feedback" id="tallaError">Selecciona una talla.</div>
+            </div>
+            <div class="col-md-6">
+              <label class="field-label">Color *</label>
+              <div class="color-group" id="colorGroup">
+                <button type="button" class="color-btn" data-color="Negro" style="--c:#111111" title="Negro"></button>
+                <button type="button" class="color-btn" data-color="Blanco" style="--c:#f0f0f0" title="Blanco"></button>
+                <button type="button" class="color-btn" data-color="Violeta" style="--c:#7c3aed" title="Violeta"></button>
+                <button type="button" class="color-btn" data-color="Gris" style="--c:#6b7280" title="Gris"></button>
+                <button type="button" class="color-btn" data-color="Lavanda" style="--c:#c4b5fd" title="Lavanda"></button>
+                <button type="button" class="color-btn" data-color="Magenta" style="--c:#a21caf" title="Magenta"></button>
+              </div>
+              <input type="hidden" id="color" name="color" />
+              <div class="invalid-feedback" id="colorError">Selecciona un color.</div>
+            </div>
+            <div class="col-12">
+              <label class="field-label" for="precio">Precio unitario (Bs.) *</label>
+              <div class="price-input-wrap">
+                <span class="price-prefix">Bs.</span>
+                <input type="number" class="form-ctrl price-input" id="precio" placeholder="0.00" min="1" step="0.01" />
+              </div>
+              <div class="invalid-feedback" id="precioError">Ingresa un precio válido.</div>
+            </div>
+          </div>
+          <div class="section-nav mt-4">
+            <div></div>
+            <button type="button" class="btn-next" onclick="nextSection(1)">Continuar →</button>
+          </div>
+        <!-- seccion 2 datos de envio -->
+        </section>
+        <section class="form-section" id="section2">
+          <h2 class="section-title">Datos de envío</h2>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="field-label" for="nombre">Nombre *</label>
+              <input type="text" class="form-ctrl" id="nombre" placeholder="Tu nombre" />
+              <div class="invalid-feedback" id="nombreError">Nombre obligatorio.</div>
+            </div>
+            <div class="col-md-6">
+              <label class="field-label" for="apellido">Apellido *</label>
+              <input type="text" class="form-ctrl" id="apellido" placeholder="Tu apellido" />
+              <div class="invalid-feedback" id="apellidoError">Apellido obligatorio.</div>
+            </div>
+            <div class="col-md-6">
+              <label class="field-label" for="email">Correo electrónico *</label>
+              <input type="email" class="form-ctrl" id="email" placeholder="correo@ejemplo.com" />
+              <div class="invalid-feedback" id="emailError">Correo inválido.</div>
+            </div>
+            <div class="col-md-6">
+              <label class="field-label" for="telefono">Teléfono *</label>
+              <input type="tel" class="form-ctrl" id="telefono" placeholder="+591 70000000" />
+              <div class="invalid-feedback" id="telefonoError">Teléfono inválido.</div>
+            </div>
+            <div class="col-12">
+              <label class="field-label" for="direccion">Dirección de entrega *</label>
+              <input type="text" class="form-ctrl" id="direccion" placeholder="Calle, número, zona" />
+              <div class="invalid-feedback" id="direccionError">Dirección obligatoria.</div>
+            </div>
+            <div class="col-md-6">
+              <label class="field-label" for="ciudad">Ciudad *</label>
+              <input type="text" class="form-ctrl" id="ciudad" placeholder="La Paz" />
+              <div class="invalid-feedback" id="ciudadError">Ciudad obligatoria.</div>
+            </div>
+            <div class="col-md-6">
+              <label class="field-label" for="codigoPostal">Código Postal</label>
+              <input type="text" class="form-ctrl" id="codigoPostal" placeholder="0000" maxlength="10" />
+            </div>
+            <div class="col-12">
+              <label class="field-label">Método de envío *</label>
+              <div class="shipping-options" id="shippingOptions">
+                <label class="ship-option">
+                  <input type="radio" name="envio" value="express" id="envioExpress" />
+                  <div class="ship-card"><span class="ship-icon">⚡</span><div><div class="ship-name">Express (24h)</div><div class="ship-price">Bs. 25</div></div></div>
+                </label>
+                <label class="ship-option">
+                  <input type="radio" name="envio" value="estandar" id="envioEstandar" />
+                  <div class="ship-card"><span class="ship-icon">📦</span><div><div class="ship-name">Estándar (3-5 días)</div><div class="ship-price">Bs. 10</div></div></div>
+                </label>
+                <label class="ship-option">
+                  <input type="radio" name="envio" value="gratis" id="envioGratis" />
+                  <div class="ship-card"><span class="ship-icon">🎁</span><div><div class="ship-name">Gratis (+Bs. 300)</div><div class="ship-price">Bs. 0</div></div></div>
+                </label>
+              </div>
+              <div class="invalid-feedback" id="envioError">Selecciona un método.</div>
+            </div>
+          </div>
+          <div class="section-nav mt-4">
+            <button type="button" class="btn-back" onclick="prevSection(2)">← Atrás</button>
+            <button type="button" class="btn-next" onclick="nextSection(2)">Continuar →</button>
+          </div>
+        </section>
+        <!-- seccion 3 de pago -->
+        <section class="form-section" id="section3">
+          <h2 class="section-title">Método de pago</h2>
+          <div class="payment-tabs mb-4" id="paymentTabs">
+            <button type="button" class="pay-tab active" data-pay="tarjeta">💳 Tarjeta</button>
+            <button type="button" class="pay-tab" data-pay="transferencia">🏦 Transferencia</button>
+            <button type="button" class="pay-tab" data-pay="qr">📱 QR / Wallet</button>
+          </div>
+          <input type="hidden" id="metodoPago" value="tarjeta" />
+          <div class="pay-panel active" id="panelTarjeta">
+            <div class="card-preview mb-3" id="cardPreview">
+              <div class="card-chip"></div>
+              <div class="card-num" id="previewNum">•••• •••• •••• ••••</div>
+              <div class="card-bottom">
+                <span id="previewName">NOMBRE APELLIDO</span>
+                <span id="previewExp">MM/AA</span>
+              </div>
+            </div>
+            <div class="row g-3">
+              <div class="col-12">
+                <label class="field-label" for="numTarjeta">Número de tarjeta *</label>
+                <input type="text" class="form-ctrl" id="numTarjeta" placeholder="0000 0000 0000 0000" maxlength="19" />
+                <div class="invalid-feedback" id="numTarjetaError">Número inválido (16 dígitos).</div>
+              </div>
+              <div class="col-md-6">
+                <label class="field-label" for="titularTarjeta">Titular *</label>
+                <input type="text" class="form-ctrl" id="titularTarjeta" placeholder="Como aparece en la tarjeta" />
+                <div class="invalid-feedback" id="titularError">Titular obligatorio.</div>
+              </div>
+              <div class="col-md-3">
+                <label class="field-label" for="expTarjeta">Vencimiento *</label>
+                <input type="text" class="form-ctrl" id="expTarjeta" placeholder="MM/AA" maxlength="5" />
+                <div class="invalid-feedback" id="expError">Fecha inválida.</div>
+              </div>
+              <div class="col-md-3">
+                <label class="field-label" for="cvvTarjeta">CVV *</label>
+                <input type="password" class="form-ctrl" id="cvvTarjeta" placeholder="•••" maxlength="4" />
+                <div class="invalid-feedback" id="cvvError">CVV inválido.</div>
+              </div>
+            </div>
+          </div>
+          <div class="pay-panel" id="panelTransferencia">
+            <div class="bank-info">
+              <p>Realiza tu transferencia a la siguiente cuenta:</p>
+              <div class="bank-detail"><span>Banco:</span> Banco Unión Bolivia</div>
+              <div class="bank-detail"><span>Cuenta:</span> 1-0000000-0-1</div>
+              <div class="bank-detail"><span>Titular:</span> Boutique Violette S.A.</div>
+            </div>
+            <div class="mt-3">
+              <label class="field-label" for="refTransferencia">Nro. de referencia *</label>
+              <input type="text" class="form-ctrl" id="refTransferencia" placeholder="Número de comprobante" />
+              <div class="invalid-feedback" id="refError">Referencia obligatoria.</div>
+            </div>
+          </div>
+          <div class="pay-panel" id="panelQr">
+            <div class="qr-area">
+              <div class="qr-mock"><div class="qr-inner">QR</div></div>
+              <p class="qr-caption">Escanea con tu app de pagos preferida</p>
+            </div>
+            <div class="mt-3">
+              <label class="field-label" for="refQr">Código de transacción *</label>
+              <input type="text" class="form-ctrl" id="refQr" placeholder="Código generado por tu app" />
+              <div class="invalid-feedback" id="refQrError">Código obligatorio.</div>
+            </div>
+          </div>
+          <div class="order-summary mt-4" id="orderSummary">
+            <h3 class="summary-title">Resumen del pedido</h3>
+            <div class="summary-row"><span>Producto</span><span id="sumProducto">—</span></div>
+            <div class="summary-row"><span>Talla / Color</span><span id="sumTallaColor">—</span></div>
+            <div class="summary-row"><span>Cantidad</span><span id="sumCantidad">—</span></div>
+            <div class="summary-row"><span>Subtotal</span><span id="sumSubtotal">—</span></div>
+            <div class="summary-row"><span>Envío</span><span id="sumEnvio">—</span></div>
+            <div class="summary-row total"><span>TOTAL</span><span id="sumTotal">—</span></div>
+          </div>
+          <div class="form-check mt-3">
+            <input class="form-check-input" type="checkbox" id="terminos" />
+            <label class="form-check-label check-label" for="terminos">
+              Acepto los <a href="#" class="terms-link">términos y condiciones</a> y la política de privacidad *
+            </label>
+            <div class="invalid-feedback" id="terminosError">Debes aceptar los términos.</div>
+          </div>
+
+          <div class="section-nav mt-4">
+            <button type="button" class="btn-back" onclick="prevSection(3)">← Atrás</button>
+            <button type="submit" class="btn-submit" id="submitBtn">
+              <span class="btn-submit-text">Confirmar compra</span>
+              <span class="btn-submit-loader" style="display:none">⏳ Procesando...</span>
+            </button>
+          </div>
+        </section>
+      </form>
+    </div>
+    <!-- footer -->
+    <footer class="store-footer text-center mt-5">
+      <p>©2026 Boutique Violette · Todos los derechos reservados · La Paz, Bolivia</p>
+    </footer>
+  </div>
+  <!-- pantalla de compra exitosa -->
+  <div class="success-overlay" id="successOverlay">
+    <div class="success-box">
+      <div class="success-burst">✦</div>
+      <div class="success-checkmark">✓</div>
+      <h2 class="success-title">¡Compra Exitosa!</h2>
+      <p class="success-msg">Tu pedido ha sido confirmado. Recibirás un correo con los detalles en breve.</p>
+      <div class="success-order-id" id="successOrderId">Pedido #000000</div>
+      <div class="success-countdown">Redirigiendo en <span id="countdown">5</span>s...</div>
+      <a href="index.html"><button class="btn-go-home" onclick="goHome()">Ir al inicio →</button></a>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="formulario.js"></script>
+</body>
+</html>
